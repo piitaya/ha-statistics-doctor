@@ -1,96 +1,95 @@
+<img src="custom_components/statistics_doctor/brand/icon@2x.png" alt="" width="96">
+
 # Statistics Doctor
 
-<img src="assets/icon.svg" alt="" width="96" align="right" />
+Find and fix the problems in your Home Assistant long-term statistics: gaps, spikes and totals that go down.
 
-Home Assistant keeps an hourly history of your sensors, the long-term statistics. The Energy dashboard and the statistics cards are built on it. When a sensor goes offline for a day or reports a wrong value, that history ends up with a hole or a huge bar, and the built-in tool only lets you change one value at a time.
+## Why
 
-Statistics Doctor is a custom integration that adds a panel to find these problems and fix them.
+Home Assistant has a statistics page in the developer tools, but it is a poor fit for repairing data:
 
-## Features
+- It only adjusts meters, one value at a time. A temperature or a humidity can't be changed.
+- Missing hours can't be filled.
+- It doesn't show where the problems are, and there is no chart to check a change.
 
-### See what is wrong
+## What it adds
 
-- A list of every statistic, with search and filters by type and integration.
-- A chart of the statistic over any period, from a few days to its whole history. You can zoom in, group by hour or by day, and for a meter switch between the change per hour and the running total.
-- A list of the anomalies found in the period, sorted by date or by importance. Selecting one zooms the chart on it and opens the correction.
+A **Statistics Doctor** panel in the sidebar, for administrators:
 
-Three kinds of anomalies are detected:
+- The list of your statistics, with a search and filters by type and integration.
+- A chart of a statistic, over a few days or its whole history, by hour or by day. For a meter you can switch between the change per hour and the total.
+- The anomalies of the period next to the chart. Pick one to zoom on it.
+- Corrections on any range of hours. The chart shows the result in green before anything is saved.
+- The import of the history of another statistic.
 
-| Anomaly         | What it is                                                                                                                                    |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gap             | Hours without any data.                                                                                                                       |
-| Spike           | An hour far above everything around it. For a meter that stayed at zero and then caught up in one hour, the anomaly covers the whole stretch. |
-| Negative change | A drop in a total that should only go up, up to the hour that gives the amount back.                                                          |
+## Anomalies
 
-A peak that comes back regularly, like a daily heating cycle, is not reported.
+| Anomaly         | When                                                                                 |
+| :-------------- | :----------------------------------------------------------------------------------- |
+| Gap             | Hours without data.                                                                  |
+| Spike           | An hour far above the other peaks around it.                                         |
+| Negative change | A total that should only go up goes down, until the hour that gives the amount back. |
 
-### Correct it
+When a meter stays at zero for hours and then reports everything at once, the spike covers the hours at zero too, so you can spread the amount over them.
 
-Select an anomaly, or drag over any range on the chart, and pick how the hours should be filled. The chart shows the result in green before anything is written.
+A peak that comes back, like a heat pump that runs once a day, is not a spike. A tiny drop caused by a sensor rounding its value is not a negative change.
+
+## Corrections
+
+Pick an anomaly, or drag over the chart to select your own range, then choose a method.
 
 For a meter (energy, water, gas):
 
-- **Keep the distribution**: change the total of the range and keep the shape of the hours.
-- **Spread evenly**: share the total equally between the hours.
-- **Like the day before**: reuse the profile of the previous days.
-- **Other entity**: follow the profile of another meter.
+| Method                | What it does                                            |
+| :-------------------- | :------------------------------------------------------ |
+| Keep the distribution | Changes the total of the range, keeps the shape.        |
+| Spread evenly         | Shares the total between the hours.                     |
+| Like the day before   | Shares the total with the profile of the previous days. |
+| Other entity          | Shares the total with the profile of another meter.     |
+
+The totals of the following hours are shifted, so they keep their own change.
 
 For a measurement (temperature, humidity, power):
 
-- **Interpolate**: draw a line between the values before and after.
-- **Last known value** and **Fixed value**.
-- **Other entity**: copy another sensor, shifted to meet your values on both sides. The panel suggests the sensors that follow yours most closely and warns you when the one you picked does not.
+| Method           | What it does                                                      |
+| :--------------- | :---------------------------------------------------------------- |
+| Interpolate      | A straight line between the value before and the value after.     |
+| Last known value | Repeats the value before the range.                               |
+| Fixed value      | The value you type.                                               |
+| Other entity     | Copies another sensor, shifted to meet your values on both sides. |
 
-You can limit a correction to the missing hours, so existing values stay untouched. For a meter, the totals after the corrected hours are adjusted so the following hours keep their own values.
+With **Other entity**, the sensors that follow yours most closely are suggested first. You get a warning if the one you pick does not move like yours.
 
-### Delete
+**Only the missing hours** leaves the hours that already have data as they are.
 
-Remove the data of a range, after a confirmation.
+The **Delete** tab removes the data of the range.
 
-### Import history
+## Import history
 
-When you replace a device or an entity gets a new ID, the new statistic starts empty. **Import history** copies the hours of the old statistic in front of the first hour of the new one, from the date you choose. Units are converted when they differ, for example Wh to kWh.
-
-## Before you start
-
-- Corrections are written to the Home Assistant database and there is no undo. Make a backup before a large change.
-- The panel is only available to administrators.
-- Only long-term statistics are covered. The detailed history of the last days (states) is not changed.
-- The panel is available in English and French.
+A new device or a new entity ID starts with an empty history. **Import history** copies the hours of the old statistic before the first hour of the new one, from the date you pick. Units are converted, for example Wh to kWh.
 
 ## Installation
 
-### With HACS
+1. Add this repository to the Marketplace and install **Statistics Doctor**:
 
-1. Open HACS, then the menu in the top right corner, and choose **Custom repositories**.
-2. Add `https://github.com/piitaya/ha-statistics-doctor` with the type **Integration**.
-3. Search for **Statistics Doctor**, download it, and restart Home Assistant.
+   [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=piitaya&repository=ha-statistics-doctor&category=integration)
 
-### Manually
+2. Restart Home Assistant.
+3. Add the integration. There is nothing to configure:
 
-1. Download `statistics_doctor.zip` from the [latest release](https://github.com/piitaya/ha-statistics-doctor/releases/latest).
-2. Extract it to `custom_components/statistics_doctor` in your configuration folder.
-3. Restart Home Assistant.
+   [![Open your Home Assistant instance and start setting up Statistics Doctor.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=statistics_doctor)
 
-### Add the integration
+Without the Marketplace, download `statistics_doctor.zip` from the [latest release](https://github.com/piitaya/ha-statistics-doctor/releases/latest), extract it to `custom_components/statistics_doctor` in your configuration folder and restart.
 
-Go to **Settings** > **Devices & services**, select **Add integration** and search for **Statistics Doctor**. The panel then appears in the sidebar.
+## Limits
+
+- There is no undo. Make a backup before a large change.
+- Only long-term statistics are changed. The history of states is left as it is.
+- The panel is in English and French.
 
 ## Development
 
-The panel is built with the Home Assistant frontend, pulled in as a git submodule. The built files go to `custom_components/statistics_doctor/frontend` and are not committed.
-
-```bash
-script/bootstrap
-```
-
-```bash
-node script/build.cjs
-```
-
-`node script/build.cjs --watch` rebuilds on change.
-
-Tests:
+The panel uses the Home Assistant frontend as a git submodule. `script/bootstrap` installs it, `node script/build.cjs` builds the panel into `custom_components/statistics_doctor/frontend`.
 
 ```bash
 .venv/bin/python -m pytest
@@ -100,4 +99,4 @@ Tests:
 node --test "src/data/test/*.test.ts"
 ```
 
-`dev/sd_dev` is a small integration that creates a few sensors with 400 days of statistics, including gaps and spikes. To use it, link both integrations in the `custom_components` folder of a test instance and add `sd_dev:` to its `configuration.yaml`.
+`dev/sd_dev` creates a few sensors with 400 days of statistics, gaps and spikes included. Link both integrations in the `custom_components` folder of a test instance and add `sd_dev:` to its `configuration.yaml`.
