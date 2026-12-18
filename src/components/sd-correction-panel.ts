@@ -701,6 +701,8 @@ export class SdCorrectionPanel extends LitElement {
 
   private async _loadStatistics() {
     const { statistic_id: ownId, unit_class: unitClass } = this.metadata;
+    const unit = this._unit;
+    const deviceClass = this.hass.states[ownId]?.attributes.device_class;
     let statistics: StatisticsMetaData[] = [];
     try {
       statistics = await getStatisticIds(this.hass, this._kind);
@@ -710,7 +712,12 @@ export class SdCorrectionPanel extends LitElement {
     this._statistics = statistics.filter(
       (other) =>
         other.statistic_id !== ownId &&
-        (!unitClass || other.unit_class === unitClass)
+        (unitClass
+          ? other.unit_class === unitClass
+          : other.statistics_unit_of_measurement === unit) &&
+        (!deviceClass ||
+          this.hass.states[other.statistic_id]?.attributes.device_class ===
+            deviceClass)
     );
     this._loadForMethod();
   }
@@ -727,17 +734,8 @@ export class SdCorrectionPanel extends LitElement {
     const metadata = this.metadata;
     const ownId = metadata.statistic_id;
     const unit = this._unit;
-    const deviceClass = this.hass.states[ownId]?.attributes.device_class;
     const candidates = (this._statistics ?? [])
-      .filter(
-        (other) =>
-          !other.has_sum &&
-          (metadata.unit_class ||
-            other.statistics_unit_of_measurement === unit) &&
-          (!deviceClass ||
-            this.hass.states[other.statistic_id]?.attributes.device_class ===
-              deviceClass)
-      )
+      .filter((other) => !other.has_sum)
       .slice(0, MAX_CANDIDATES);
     if (!candidates.length) {
       this._noSuggestion = "none_covering";
