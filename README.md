@@ -2,7 +2,7 @@
 
 # Statistics Doctor
 
-Find and fix the problems in your Home Assistant long-term statistics: gaps, spikes and totals that go down.
+Find and fix the problems in your Home Assistant long-term statistics: gaps, spikes and totals that go down. It also makes replacing a device easy: the new entity gets the history of the old one.
 
 > [!WARNING]
 > Statistics Doctor edits the statistics in your Home Assistant database, and it is still in development.
@@ -26,7 +26,7 @@ A **Statistics Doctor** panel in the sidebar, for administrators:
 - A chart of a statistic, over a few days or its whole history, by hour or by day. For a meter you can switch between the change per hour and the total.
 - The anomalies of the period next to the chart. Pick one to zoom on it.
 - Corrections on any range of hours. The chart shows the result in green before anything is saved.
-- The import of the history of another statistic.
+- The import of the history of another entity, to keep your history when you replace a device.
 
 ## Anomalies
 
@@ -72,7 +72,9 @@ The **Delete** tab removes the data of the range.
 
 ## Import history
 
-A new device or a new entity ID starts with an empty history. **Import history** copies the hours of the old statistic before the first hour of the new one, from the date you pick. Units are converted, for example Wh to kWh.
+When you replace a device, the new entity starts with an empty history. **Import history** gets it straight from the old entity: pick it, and its hours are copied before the first hour of the new one, from the date you choose. Units are converted, for example Wh to kWh.
+
+The old entity can already be removed, as long as its statistics are still there.
 
 ## Installation
 
@@ -91,6 +93,7 @@ Without the Marketplace, download `statistics_doctor.zip` from the [latest relea
 
 - There is no undo. Make a backup before a large change.
 - Only long-term statistics are changed. The history of states is left as it is.
+- A direction, like a wind direction, can't be corrected yet. It can be deleted and imported.
 - The panel is in English and French.
 
 ## Development
