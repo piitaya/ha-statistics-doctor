@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+cd "$(dirname "$0")/.."
+version="${1:?version}"
+integration=custom_components/statistics_doctor
+
+node script/build.cjs
+rm -rf dist
+mkdir -p dist/statistics_doctor
+cp -R "$integration"/. dist/statistics_doctor
+find dist/statistics_doctor -name __pycache__ -prune -exec rm -rf {} +
+find dist/statistics_doctor -name .DS_Store -delete
+jq --arg version "$version" '.version = $version' "$integration/manifest.json" > dist/statistics_doctor/manifest.json
+cd dist/statistics_doctor
+zip -q -r ../statistics_doctor.zip .

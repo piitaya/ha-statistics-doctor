@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release:
+    name: Build and release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: homeassistant-frontend/.nvmrc
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install
+        run: script/bootstrap
+      - name: Version
+        id: version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=0.0.0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Package
+        run: script/package "$VERSION"
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+      - name: Upload
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: statistics_doctor
+          path: dist/statistics_doctor.zip
+      - name: Release
+        if: github.ref_type == 'tag'
+        run: gh release create "$GITHUB_REF_NAME" dist/statistics_doctor.zip --draft --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

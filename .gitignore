@@ -9,3 +9,4 @@ __pycache__/
 /PLAN.md
 /.claude/settings.local.json
 /script/sync
+/dist/
