@@ -1,8 +1,0 @@
-#!/bin/sh
-# Copies the built integration to a Home Assistant server over SSH.
-# Usage: script/sync <ssh host> [config dir]
-set -e
-cd "$(dirname "$0")/.."
-host="${1:?ssh host}"
-config="${2:-/config}"
-rsync -rlt --delete --exclude __pycache__ --rsync-path="sudo rsync" custom_components/statistics_doctor/ "$host:$config/custom_components/statistics_doctor/"

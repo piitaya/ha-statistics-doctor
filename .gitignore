@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 /PLAN.md
 /.claude/settings.local.json
+/script/sync
