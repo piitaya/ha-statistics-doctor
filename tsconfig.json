@@ -1,0 +1,8 @@
+{
+  "extends": "./homeassistant-frontend/tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": ["src/**/*", "homeassistant-frontend/src/types.ts", "homeassistant-frontend/src/**/*.d.ts"]
+}

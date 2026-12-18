@@ -1,0 +1,10 @@
+.venv/
+.venv-ha/
+.pytest_cache/
+__pycache__/
+/node_modules
+/dev-config/
+/custom_components/statistics_doctor/frontend/
+.DS_Store
+/PLAN.md
+/.claude/settings.local.json

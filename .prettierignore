@@ -1,0 +1,5 @@
+homeassistant-frontend
+custom_components
+dev-config
+.venv
+.venv-ha

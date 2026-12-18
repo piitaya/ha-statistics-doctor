@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+cd "$(dirname "$0")/.."
+
+git submodule update --init
+cd homeassistant-frontend
+pnpm install --frozen-lockfile
+./node_modules/.bin/gulp -f build-scripts/gulp/index.mjs --cwd . gen-icons-json build-translations
+cd ..
+ln -sfn homeassistant-frontend/node_modules node_modules

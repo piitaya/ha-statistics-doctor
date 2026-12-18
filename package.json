@@ -1,0 +1,12 @@
+{
+  "name": "ha-statistics-doctor",
+  "private": true,
+  "scripts": {
+    "bootstrap": "script/bootstrap",
+    "build": "node script/build.cjs",
+    "dev": "node script/build.cjs --watch",
+    "lint:types": "homeassistant-frontend/node_modules/.bin/tsc -p tsconfig.json",
+    "test": "node --test \"src/data/test/*.test.ts\""
+  },
+  "type": "module"
+}

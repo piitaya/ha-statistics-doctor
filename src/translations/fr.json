@@ -1,0 +1,135 @@
+{
+  "list": {
+    "device": "Appareil",
+    "area": "Pièce",
+    "unit": "Unité",
+    "domain": "Domaine",
+    "device_class": "Classe d'appareil",
+    "integration": "Intégration"
+  },
+  "detail": {
+    "not_found": "Cette statistique n'existe pas.",
+    "load_error": "Impossible de charger les statistiques : {message}",
+    "view": {
+      "hourly": "Variation",
+      "cumulative": "Cumul"
+    },
+    "series": {
+      "change": "Variation",
+      "sum": "Total",
+      "mean": "Moyenne",
+      "range": "Min – max",
+      "preview": "Après correction"
+    },
+    "anomalies": {
+      "none": "Aucune anomalie sur cette période",
+      "type": {
+        "gap": "Trou",
+        "negative": "Variation négative",
+        "spike": "Pic"
+      },
+      "title": "Anomalies",
+      "sort": "Trier",
+      "sort_by": {
+        "date": "Date",
+        "size": "Importance"
+      },
+      "total": "{count, plural, one {# anomalie sur tout l'historique} other {# anomalies sur tout l'historique}}",
+      "total_none": "Aucune anomalie sur tout l'historique"
+    },
+    "missing": "Aucune donnée",
+    "all": "Tout",
+    "grouping": {
+      "auto": "Automatique",
+      "hour": "Par heure",
+      "day": "Par jour",
+      "auto_hour": "Auto (par heure)",
+      "auto_day": "Auto (par jour)"
+    },
+    "unrecorded": "Aucune statistique n'est encore enregistrée pour cette entité.",
+    "empty_period": "Aucune donnée sur cette période"
+  },
+  "panel": {
+    "zoom": "Zoomer sur la sélection",
+    "label": "Correction",
+    "hours": "{count, plural, one {# heure} other {# heures}}",
+    "start": "Début",
+    "end": "Fin",
+    "earlier": "Une heure plus tôt",
+    "later": "Une heure plus tard",
+    "tabs": {
+      "correct": "Corriger",
+      "delete": "Supprimer"
+    },
+    "before": "Avant : {value}",
+    "change": "Variation",
+    "total_change": "Variation totale",
+    "mean": "Moyenne",
+    "min": "Min",
+    "max": "Max",
+    "value_per_hour": "Valeur par heure",
+    "method": "Méthode",
+    "methods": {
+      "spread": "Répartir à parts égales",
+      "previous_day": "Comme la veille",
+      "fixed": "Valeur fixe",
+      "other": "Autre entité",
+      "interpolate": "Interpoler",
+      "previous": "Dernière valeur connue",
+      "keep": "Garder la répartition"
+    },
+    "statistic": "Statistique",
+    "hour": "Heure",
+    "skipped": "{count, plural, one {# heure reste vide car l'autre entité n'a pas de données pour elle.} other {# heures restent vides car l'autre entité n'a pas de données pour elles.}}",
+    "nothing_to_delete": "Aucune donnée dans cette sélection.",
+    "no_neighbors": "Il n'y a pas de données des deux côtés de cette sélection.",
+    "delete_summary": "{count, plural, one {# heure de données sera supprimée.} other {# heures de données seront supprimées.}}",
+    "delete_sum_note": "Le total garde sa valeur après les heures supprimées.",
+    "delete_confirm_title": "Supprimer ces statistiques ?",
+    "delete_confirm_text": "{count, plural, one {# heure de {name} sera supprimée} other {# heures de {name} seront supprimées}}, du {start} au {end}. Cette action est irréversible.",
+    "applied": {
+      "write": "Statistiques corrigées",
+      "delete": "Statistiques supprimées"
+    },
+    "errors": {
+      "would_reset_sum": "Ce sont les dernières valeurs de cette statistique. Les supprimer remettrait son total à zéro.",
+      "unknown_statistic_id": "Cette statistique n'existe plus.",
+      "timeout": "Le recorder n'a pas répondu à temps. La modification peut encore être appliquée.",
+      "unknown": "La modification n'a pas pu être appliquée : {message}",
+      "outside_statistics": "Une de ces heures est en dehors des données de cette statistique. Rechargez la page et réessayez.",
+      "nothing_to_import": "Cette statistique n'a pas de données à importer sur cette période.",
+      "incompatible_statistics": "Ces deux statistiques ne sont pas du même type.",
+      "incompatible_units": "L'unité de cette statistique ne peut pas être convertie."
+    },
+    "no_reference": "Aucune donnée dans les 7 jours précédents, le total est réparti à parts égales.",
+    "suggestions": "Suggestions",
+    "only_missing": "Seulement les heures manquantes",
+    "nothing_to_correct": "Aucune heure à corriger dans cette sélection.",
+    "suggestions_loading": "Recherche de statistiques proches…",
+    "suggestions_none_covering": "Aucune autre statistique de ce type n'a de données sur ces heures.",
+    "suggestions_none_similar": "Aucune statistique ne suit celle-ci d'assez près pour être suggérée.",
+    "other_statistics": "Autres statistiques",
+    "similarity": "Ressemblance : {score}",
+    "other_differs": "Cette statistique n'évolue pas comme celle que vous corrigez. Les valeurs copiées risquent d'être fausses."
+  },
+  "summary": {
+    "title": "Résumé",
+    "first": "Première donnée",
+    "last": "Dernière donnée",
+    "count": "Heures enregistrées",
+    "period": "Période affichée",
+    "hours": "Heures avec données",
+    "hours_total": "Heures totales",
+    "total": "Total"
+  },
+  "import": {
+    "title": "Importer un historique",
+    "hours": "Heures à importer",
+    "nothing": "Cette statistique n'a pas de données avant cette date.",
+    "apply": "Importer",
+    "confirm_title": "Importer cet historique ?",
+    "confirm_text": "{count, plural, one {# heure de {name} sera ajoutée} other {# heures de {name} seront ajoutées}} avant la première donnée.",
+    "applied": "{count, plural, one {# heure importée} other {# heures importées}}",
+    "confirm_text_sum": "{count, plural, one {# heure de {name} sera ajoutée} other {# heures de {name} seront ajoutées}} avant la première donnée. Le cumul des heures existantes augmente du total importé, leur variation ne change pas."
+  }
+}

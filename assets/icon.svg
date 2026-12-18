@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <mask id="cut">
+      <rect width="256" height="256" fill="#fff"/>
+      <circle cx="180" cy="180" r="82" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)">
+    <rect x="12" y="112" width="60" height="132" rx="12" fill="#03A9F4"/>
+    <rect x="94" y="16" width="60" height="228" rx="12" fill="#03A9F4" fill-opacity="0.18" stroke="#03A9F4" stroke-width="8" stroke-dasharray="18 12"/>
+    <rect x="176" y="48" width="60" height="196" rx="12" fill="#03A9F4"/>
+  </g>
+  <circle cx="180" cy="180" r="72" fill="#2EAD5B"/>
+  <g transform="translate(180 180) scale(1.12) translate(-50 -50)" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 16 V38 A19 19 0 0 0 64 38 V16"/>
+    <path d="M45 57 V64 C45 88 80 88 80 66"/>
+    <circle cx="80" cy="56" r="9"/>
+  </g>
+</svg>

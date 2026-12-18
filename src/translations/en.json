@@ -1,0 +1,135 @@
+{
+  "list": {
+    "device": "Device",
+    "area": "Area",
+    "unit": "Unit",
+    "domain": "Domain",
+    "device_class": "Device class",
+    "integration": "Integration"
+  },
+  "detail": {
+    "not_found": "This statistic does not exist.",
+    "load_error": "The statistics could not be loaded: {message}",
+    "view": {
+      "hourly": "Change",
+      "cumulative": "Cumulative"
+    },
+    "series": {
+      "change": "Change",
+      "sum": "Total",
+      "mean": "Mean",
+      "range": "Min – max",
+      "preview": "After correction"
+    },
+    "anomalies": {
+      "none": "No anomalies in this period",
+      "type": {
+        "gap": "Gap",
+        "negative": "Negative change",
+        "spike": "Spike"
+      },
+      "title": "Anomalies",
+      "sort": "Sort",
+      "sort_by": {
+        "date": "Date",
+        "size": "Importance"
+      },
+      "total": "{count, plural, one {# anomaly in the whole history} other {# anomalies in the whole history}}",
+      "total_none": "No anomalies in the whole history"
+    },
+    "missing": "No data",
+    "all": "All",
+    "grouping": {
+      "auto": "Automatic",
+      "hour": "By hour",
+      "day": "By day",
+      "auto_hour": "Auto (by hour)",
+      "auto_day": "Auto (by day)"
+    },
+    "unrecorded": "No statistics have been recorded for this entity yet.",
+    "empty_period": "No data in this period"
+  },
+  "panel": {
+    "zoom": "Zoom to selection",
+    "label": "Correction",
+    "hours": "{count, plural, one {# hour} other {# hours}}",
+    "start": "Start",
+    "end": "End",
+    "earlier": "One hour earlier",
+    "later": "One hour later",
+    "tabs": {
+      "correct": "Correct",
+      "delete": "Delete"
+    },
+    "before": "Before: {value}",
+    "change": "Change",
+    "total_change": "Total change",
+    "mean": "Mean",
+    "min": "Min",
+    "max": "Max",
+    "value_per_hour": "Value per hour",
+    "method": "Method",
+    "methods": {
+      "spread": "Spread evenly",
+      "previous_day": "Like the day before",
+      "fixed": "Fixed value",
+      "other": "Other entity",
+      "interpolate": "Interpolate",
+      "previous": "Last known value",
+      "keep": "Keep the distribution"
+    },
+    "statistic": "Statistic",
+    "hour": "Hour",
+    "skipped": "{count, plural, one {# hour stays empty because the other entity has no data for it.} other {# hours stay empty because the other entity has no data for them.}}",
+    "nothing_to_delete": "No data in this selection.",
+    "no_neighbors": "There is no data on both sides of this selection.",
+    "delete_summary": "{count, plural, one {# hour of data will be deleted.} other {# hours of data will be deleted.}}",
+    "delete_sum_note": "The total keeps its value after the deleted hours.",
+    "delete_confirm_title": "Delete these statistics?",
+    "delete_confirm_text": "{count, plural, one {# hour of {name} will be deleted} other {# hours of {name} will be deleted}}, from {start} to {end}. This cannot be undone.",
+    "applied": {
+      "write": "Statistics corrected",
+      "delete": "Statistics deleted"
+    },
+    "errors": {
+      "would_reset_sum": "These are the latest values of this statistic. Deleting them would reset its total to zero.",
+      "unknown_statistic_id": "This statistic no longer exists.",
+      "timeout": "The recorder did not answer in time. The change may still be applied.",
+      "unknown": "The change could not be applied: {message}",
+      "outside_statistics": "One of these hours is outside the data of this statistic. Reload the page and try again.",
+      "nothing_to_import": "This statistic has no data to import in this period.",
+      "incompatible_statistics": "These two statistics are not of the same kind.",
+      "incompatible_units": "The unit of this statistic cannot be converted."
+    },
+    "no_reference": "No data in the 7 days before, the total is spread evenly.",
+    "suggestions": "Suggestions",
+    "only_missing": "Only the missing hours",
+    "nothing_to_correct": "No hour to correct in this selection.",
+    "suggestions_loading": "Looking for similar statistics…",
+    "suggestions_none_covering": "No other statistic of this kind has data for these hours.",
+    "suggestions_none_similar": "No statistic follows this one closely enough to be suggested.",
+    "other_statistics": "Other statistics",
+    "similarity": "Similarity: {score}",
+    "other_differs": "This statistic does not move like the one you are correcting. The copied values may be wrong."
+  },
+  "summary": {
+    "title": "Summary",
+    "first": "First data",
+    "last": "Last data",
+    "count": "Recorded hours",
+    "period": "Shown period",
+    "hours": "Hours with data",
+    "hours_total": "Total hours",
+    "total": "Total"
+  },
+  "import": {
+    "title": "Import history",
+    "hours": "Hours to import",
+    "nothing": "This statistic has no data before this date.",
+    "apply": "Import",
+    "confirm_title": "Import this history?",
+    "confirm_text": "{count, plural, one {# hour of {name} will be added} other {# hours of {name} will be added}} before the first data.",
+    "applied": "{count, plural, one {# hour imported} other {# hours imported}}",
+    "confirm_text_sum": "{count, plural, one {# hour of {name} will be added} other {# hours of {name} will be added}} before the first data. The running total of the existing hours goes up by the imported total, their change stays the same."
+  }
+}
