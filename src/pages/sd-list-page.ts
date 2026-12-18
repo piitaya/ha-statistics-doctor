@@ -11,8 +11,6 @@ import type {
   RowClickedEvent,
   SortingChangedEvent,
 } from "../../homeassistant-frontend/src/components/data-table/ha-data-table";
-import "../../homeassistant-frontend/src/components/ha-filter-states";
-import type { FilterStateOption } from "../../homeassistant-frontend/src/components/ha-filter-states";
 import { computeDeviceClassName } from "../../homeassistant-frontend/src/data/entity/device_class";
 import { domainToName } from "../../homeassistant-frontend/src/data/integration";
 import type { StatisticsMetaData } from "../../homeassistant-frontend/src/data/recorder";
@@ -23,11 +21,15 @@ import type {
   HomeAssistant,
   Route,
 } from "../../homeassistant-frontend/src/types";
+import "../components/sd-filter-list";
+import type { FilterOption } from "../components/sd-filter-list";
 import { PANEL_TITLE } from "../const";
 import { computeStatisticName } from "../data/naming";
 import { localize } from "../localize";
 
 const FILTER_KEYS = ["domain", "device_class", "integration"] as const;
+
+const NO_VALUE = "__none__";
 
 type FilterKey = (typeof FILTER_KEYS)[number];
 
@@ -186,7 +188,8 @@ export class SdListPage extends LitElement {
     (rows: StatisticRow[], filters: Filters): StatisticRow[] =>
       rows.filter((row) =>
         FILTER_KEYS.every(
-          (key) => !filters[key]?.length || filters[key].includes(row[key])
+          (key) =>
+            !filters[key]?.length || filters[key].includes(row[key] || NO_VALUE)
         )
       )
   );
@@ -194,8 +197,9 @@ export class SdListPage extends LitElement {
   private _options = memoizeOne(
     (
       rows: StatisticRow[],
-      language: string
-    ): Record<FilterKey, FilterStateOption[]> => {
+      language: string,
+      noneLabel: string
+    ): Record<FilterKey, FilterOption[]> => {
       const options = (key: FilterKey) =>
         [
           ...new Map(
@@ -208,7 +212,9 @@ export class SdListPage extends LitElement {
           .sort((a, b) => stringCompare(a.label, b.label, language));
       return {
         domain: options("domain"),
-        device_class: options("device_class"),
+        device_class: rows.some((row) => !row.device_class)
+          ? [{ value: NO_VALUE, label: noneLabel }, ...options("device_class")]
+          : options("device_class"),
         integration: options("integration"),
       };
     }
@@ -232,7 +238,11 @@ export class SdListPage extends LitElement {
       this.hass.localize
     );
     const filters = this._settings.filters ?? {};
-    const options = this._options(rows, this.hass.language);
+    const options = this._options(
+      rows,
+      this.hass.language,
+      localize(this.hass, "list.no_device_class")
+    );
     return html`
       <hass-tabs-subpage-data-table
         .hass=${this.hass}
@@ -262,17 +272,17 @@ export class SdListPage extends LitElement {
       >
         ${FILTER_KEYS.map(
           (key) => html`
-            <ha-filter-states
+            <sd-filter-list
               slot="filter-pane"
               .label=${localize(this.hass, `list.${key}`)}
-              .states=${options[key]}
+              .options=${options[key]}
               .value=${filters[key]}
               .filterKey=${key}
               .expanded=${this._expandedFilter === key}
               .narrow=${this.narrow}
               @data-table-filter-changed=${this._filterChanged}
               @expanded-changed=${this._filterExpanded}
-            ></ha-filter-states>
+            ></sd-filter-list>
           `
         )}
       </hass-tabs-subpage-data-table>

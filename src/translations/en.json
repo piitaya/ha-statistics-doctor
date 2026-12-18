@@ -5,6 +5,7 @@
     "unit": "Unit",
     "domain": "Domain",
     "device_class": "Device class",
+    "no_device_class": "None",
     "integration": "Integration"
   },
   "detail": {
