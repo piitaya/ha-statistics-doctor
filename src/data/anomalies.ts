@@ -4,6 +4,8 @@ import { DAY, HOUR } from "./types.ts";
 const SPIKE_WINDOW = 3.5 * DAY;
 const SPIKE_MIN_SAMPLES = 12;
 const SPIKE_FACTOR = 10;
+const PEAK_RANK = 3;
+const PEAK_FACTOR = 3;
 const MIN_CHANGES = 10;
 const MAX_DROP_SHARE = 0.1;
 const MIN_DROP_SHARE = 0.1;
@@ -150,7 +152,14 @@ const detectSum = (
       continue;
     }
     const reference = quantile(around, 0.95);
-    if (reference > 0 && change > SPIKE_FACTOR * reference) {
+    // A peak that comes back, like a daily cycle, is not a spike: it also has
+    // to stand well above the other peaks around it
+    const peak = around[around.length - PEAK_RANK];
+    if (
+      reference > 0 &&
+      change > SPIKE_FACTOR * reference &&
+      change > PEAK_FACTOR * peak
+    ) {
       let first = index;
       while (
         first > 0 &&

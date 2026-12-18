@@ -82,6 +82,18 @@ test("a spike takes the hours at zero before it when zero is unusual", () => {
   ]);
 });
 
+test("a peak that comes back every day is not a spike, one far above them is", () => {
+  const changes = Array.from({ length: 240 }, (_v, i) =>
+    i % 24 === 21 ? 0.36 + (i % 3) / 100 : 0.005 + (i % 4) / 1000
+  );
+  assert.deepEqual(detectAnomalies(sumRows(changes), "sum"), []);
+
+  changes[100] = 4;
+  assert.deepEqual(detectAnomalies(sumRows(changes), "sum"), [
+    { type: "spike", start: hour(100), end: hour(101) },
+  ]);
+});
+
 test("a water meter that is mostly at zero does not flag every use", () => {
   const changes = Array.from({ length: 168 }, (_v, i) =>
     i % 12 === 7 ? 40 + (i % 7) * 5 : 0
