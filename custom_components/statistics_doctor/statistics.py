@@ -14,7 +14,10 @@ from homeassistant.components.recorder.db_schema import (
     Statistics,
     StatisticsShortTerm,
 )
-from homeassistant.components.recorder.models import StatisticMetaData
+from homeassistant.components.recorder.models import (
+    StatisticMeanType,
+    StatisticMetaData,
+)
 from homeassistant.components.recorder.statistics import (
     STATISTIC_UNIT_TO_UNIT_CONVERTER,
     get_short_term_statistics_run_cache,
@@ -125,6 +128,8 @@ def apply_request(instance: Recorder, request: ApplyRequest) -> None:
 
         if not request.rows:
             raise ApplyError("no_rows", "No rows to write")
+        if meta.get("mean_type") is StatisticMeanType.CIRCULAR:
+            raise ApplyError("circular_mean", "A circular mean cannot be corrected yet")
         rows = sorted(request.rows, key=lambda row: row.start)
         for row in rows:
             if row.start.timestamp() % HOUR:
@@ -206,6 +211,7 @@ def import_history(instance: Recorder, request: ImportRequest) -> int:
             select(
                 Statistics.start_ts,
                 Statistics.mean,
+                Statistics.mean_weight,
                 Statistics.min,
                 Statistics.max,
                 Statistics.sum,
@@ -263,6 +269,7 @@ def import_history(instance: Recorder, request: ImportRequest) -> int:
                     start=None,
                     start_ts=row.start_ts,
                     mean=convert(row.mean),
+                    mean_weight=row.mean_weight,
                     min=convert(row.mean if row.min is None else row.min),
                     max=convert(row.mean if row.max is None else row.max),
                 )

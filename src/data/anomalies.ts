@@ -66,6 +66,30 @@ export const findGaps = (rows: HourRow[]): TimeRange[] => {
   return gaps;
 };
 
+// A gap that runs past the loaded hours is only seen with the stored hour on
+// its other side: adds it from the whole history when it is not the next hour
+export const withNeighbors = (
+  rows: HourRow[],
+  range: TimeRange,
+  all: HourRow[]
+): HourRow[] => {
+  let before: HourRow | undefined;
+  let after: HourRow | undefined;
+  for (const row of all) {
+    if (row.start < range.start) {
+      before = row;
+    } else if (row.start >= range.end) {
+      after = row;
+      break;
+    }
+  }
+  const first = rows.length ? rows[0].start : range.end;
+  const last = rows.length ? rows[rows.length - 1].start : range.start - HOUR;
+  const head = before && first - before.start > HOUR ? [before] : [];
+  const tail = after && after.start - last > HOUR ? [after] : [];
+  return head.length || tail.length ? [...head, ...rows, ...tail] : rows;
+};
+
 const mergeHours = (anomalies: Anomaly[]): Anomaly[] => {
   const merged: Anomaly[] = [];
   for (const anomaly of [...anomalies].sort((a, b) => a.start - b.start)) {

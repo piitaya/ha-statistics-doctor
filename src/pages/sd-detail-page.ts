@@ -41,7 +41,11 @@ import "../components/sd-date-range-nav";
 import "../components/sd-import-panel";
 import type { ImportPreview } from "../components/sd-import-panel";
 import { NARROW_PANEL_WIDTH } from "../const";
-import { detectAnomalies, rarelyDecreases } from "../data/anomalies";
+import {
+  detectAnomalies,
+  rarelyDecreases,
+  withNeighbors,
+} from "../data/anomalies";
 import { computeStatisticName } from "../data/naming";
 import type { Preview } from "../data/preview";
 import type { History } from "../data/summary";
@@ -129,6 +133,10 @@ export class SdDetailPage extends LitElement {
 
   private _request = 0;
 
+  private _loaded?: TimeRange & { rows: HourRow[] };
+
+  private _allRows?: HourRow[];
+
   private get _kind(): StatisticKind {
     return this._metadata?.has_sum ? "sum" : "mean";
   }
@@ -187,6 +195,8 @@ export class SdDetailPage extends LitElement {
       this._importing = false;
       this._importPreview = undefined;
       this._rows = undefined;
+      this._loaded = undefined;
+      this._allRows = undefined;
       this._metadata = undefined;
       this._history = undefined;
       this._totalAnomalies = undefined;
@@ -250,6 +260,8 @@ export class SdDetailPage extends LitElement {
 
   private async _loadHistory() {
     const metadata = this._metadata!;
+    const unit = metadata.statistics_unit_of_measurement;
+    this._allRows = undefined;
     try {
       const history = await this.hass.callWS<History>({
         type: "statistics_doctor/summary",
@@ -270,9 +282,15 @@ export class SdDetailPage extends LitElement {
         statistic_ids: [metadata.statistic_id],
         period: "hour",
         types: metadata.has_sum ? ["change", "sum"] : ["mean", "min", "max"],
+        units:
+          metadata.unit_class && unit
+            ? { [metadata.unit_class]: unit }
+            : undefined,
       });
       if (metadata === this._metadata) {
         const rows: HourRow[] = result[metadata.statistic_id] ?? [];
+        this._allRows = rows;
+        this._setRows();
         this._rarelyDecreases = metadata.has_sum && rarelyDecreases(rows);
         this._totalAnomalies = detectAnomalies(rows, this._kind, {
           increasing: this._isIncreasing(metadata),
@@ -320,11 +338,13 @@ export class SdDetailPage extends LitElement {
     const metadata = this._metadata!;
     const request = ++this._request;
     const unit = metadata.statistics_unit_of_measurement;
+    const start = this._start - MARGIN;
+    const end = this._end + MARGIN;
     try {
       const result = await this.hass.callWS<Statistics>({
         type: "recorder/statistics_during_period",
-        start_time: new Date(this._start - MARGIN).toISOString(),
-        end_time: new Date(this._end + MARGIN).toISOString(),
+        start_time: new Date(start).toISOString(),
+        end_time: new Date(end).toISOString(),
         statistic_ids: [metadata.statistic_id],
         period: "hour",
         types: metadata.has_sum
@@ -338,9 +358,9 @@ export class SdDetailPage extends LitElement {
       if (request !== this._request) {
         return;
       }
-      const rows: HourRow[] = result[metadata.statistic_id] ?? [];
       this._error = undefined;
-      this._rows = rows;
+      this._loaded = { start, end, rows: result[metadata.statistic_id] ?? [] };
+      this._setRows();
       this._detect();
     } catch (err: any) {
       if (request === this._request) {
@@ -349,6 +369,15 @@ export class SdDetailPage extends LitElement {
         });
       }
     }
+  }
+
+  private _setRows() {
+    if (!this._loaded) {
+      return;
+    }
+    this._rows = this._allRows
+      ? withNeighbors(this._loaded.rows, this._loaded, this._allRows)
+      : this._loaded.rows;
   }
 
   protected render() {

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { detectAnomalies, rarelyDecreases } from "../anomalies.ts";
+import {
+  detectAnomalies,
+  rarelyDecreases,
+  withNeighbors,
+} from "../anomalies.ts";
 import { computeMeanCorrection, computeSumCorrection } from "../correct.ts";
 import { applyPreview } from "../preview.ts";
 import { followsTarget, suggestStatistics } from "../suggest.ts";
@@ -490,5 +494,43 @@ test("the suggested statistic follows the target, even with one glitch, and has 
   assert.equal(
     followsTarget({ hours, target, other: series((i) => 55 - i / 40) }),
     false
+  );
+});
+
+test("keeping the split writes nothing, also for a total that goes down", () => {
+  const rows = sumRows([1, 5, -2, 3, 1]);
+  const params = {
+    rows,
+    selection: { start: hour(1), end: hour(4) },
+    onlyMissing: false,
+    method: "keep" as const,
+  };
+
+  assert.deepEqual(computeSumCorrection(params).rows, []);
+  assert.deepEqual(
+    computeSumCorrection({ ...params, total: 12 }).rows.map(
+      (row) => row.change
+    ),
+    [10, -4, 6]
+  );
+});
+
+test("a gap that starts before the loaded hours is found with the hour before it", () => {
+  const all = sumRows([1, 1, ...Array(30).fill(null), 16, 1, 1, 1]);
+  const range = { start: hour(10), end: hour(40) };
+  const loaded = all.filter((row) => row.start >= range.start);
+
+  assert.deepEqual(
+    detectAnomalies(loaded, "sum").filter((anomaly) => anomaly.type === "gap"),
+    []
+  );
+  assert.deepEqual(detectAnomalies(withNeighbors(loaded, range, all), "sum"), [
+    { type: "gap", start: hour(2), end: hour(33), missing: 30 },
+  ]);
+
+  const next = all.slice(1);
+  assert.equal(
+    withNeighbors(next, { start: hour(1), end: hour(40) }, all),
+    next
   );
 });

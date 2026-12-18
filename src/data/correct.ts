@@ -91,8 +91,8 @@ export const computeSumCorrection = (params: {
   }
   const catchUps = new Set(catchUpOf.values());
   const hours = [...stored.keys(), ...catchUpOf.keys()].sort((a, b) => a - b);
-  if (!hours.length) {
-    return { rows: [], skipped: 0 };
+  if (!hours.length || (method === "keep" && params.total === undefined)) {
+    return { rows: [], skipped: scope.missing.length };
   }
 
   const weights = new Map<number, number | undefined>();
@@ -124,7 +124,10 @@ export const computeSumCorrection = (params: {
           : method === "keep"
             ? stored.get(hour)
             : params.reference?.get(hour);
-      weights.set(hour, value === undefined ? undefined : Math.max(0, value));
+      weights.set(
+        hour,
+        value === undefined || method === "keep" ? value : Math.max(0, value)
+      );
     }
   }
 
@@ -164,7 +167,7 @@ export const computeSumCorrection = (params: {
             : (wanted * pool.members.length) / allMembers;
     for (const hour of pool.members) {
       const amount =
-        pool.weight > 0
+        Math.abs(pool.weight) > 1e-9
           ? (total * (weights.get(hour) ?? 0)) / pool.weight
           : total / pool.members.length;
       // A missing hour outside the selection stays in the hour after its gap

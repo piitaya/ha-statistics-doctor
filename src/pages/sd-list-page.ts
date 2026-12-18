@@ -39,6 +39,7 @@ interface StatisticRow {
   statistic_id: string;
   name: string;
   device: string;
+  parent_device: string;
   area: string;
   unit: string;
   domain: string;
@@ -107,6 +108,13 @@ export class SdListPage extends LitElement {
           filterable: true,
           groupable: true,
         },
+        parent_device: {
+          title: localize({ language }, "list.parent_device"),
+          sortable: true,
+          filterable: true,
+          groupable: true,
+          defaultHidden: true,
+        },
         area: {
           title: localize({ language }, "list.area"),
           sortable: true,
@@ -149,7 +157,6 @@ export class SdListPage extends LitElement {
   private _rows = memoizeOne(
     (
       statistics: StatisticsMetaData[],
-      _states: HomeAssistant["states"],
       _entities: HomeAssistant["entities"],
       _devices: HomeAssistant["devices"],
       _areas: HomeAssistant["areas"],
@@ -168,6 +175,7 @@ export class SdListPage extends LitElement {
           statistic_id: id,
           name: name.name,
           device: name.device ?? "",
+          parent_device: name.parent_device ?? "",
           area: name.area ?? "",
           unit: metadata.statistics_unit_of_measurement ?? "",
           domain,
@@ -231,7 +239,6 @@ export class SdListPage extends LitElement {
   protected render() {
     const rows = this._rows(
       this._statistics ?? [],
-      this.hass.states,
       this.hass.entities,
       this.hass.devices,
       this.hass.areas,

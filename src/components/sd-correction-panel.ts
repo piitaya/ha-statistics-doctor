@@ -20,6 +20,7 @@ import type {
   Statistics,
   StatisticsMetaData,
 } from "../../homeassistant-frontend/src/data/recorder";
+import { StatisticMeanType } from "../../homeassistant-frontend/src/data/recorder";
 import { showConfirmationDialog } from "../../homeassistant-frontend/src/dialogs/generic/show-dialog-box";
 import type { HomeAssistant } from "../../homeassistant-frontend/src/types";
 import { showToast } from "../../homeassistant-frontend/src/util/toast";
@@ -312,6 +313,9 @@ export class SdCorrectionPanel extends LitElement {
             },
           }
         : { empty: "nothing_to_delete" };
+    }
+    if (this.metadata.mean_type === StatisticMeanType.CIRCULAR) {
+      return { empty: "circular_unsupported" };
     }
     const { existing, missing } = this._scope;
     if (!existing.length && !missing.length) {
@@ -716,7 +720,8 @@ export class SdCorrectionPanel extends LitElement {
           ? other.unit_class === unitClass
           : other.statistics_unit_of_measurement === unit) &&
         (!deviceClass ||
-          this.hass.states[other.statistic_id]?.attributes.device_class ===
+          !this.hass.states[other.statistic_id] ||
+          this.hass.states[other.statistic_id].attributes.device_class ===
             deviceClass)
     );
     this._loadForMethod();
@@ -855,6 +860,7 @@ export class SdCorrectionPanel extends LitElement {
 
   private async _loadOther() {
     const statisticId = this._otherId!;
+    const selection = this.selection;
     const { start, end } = this._span;
     const unit = this._unit;
     const unitClass = this.metadata.unit_class;
@@ -868,7 +874,11 @@ export class SdCorrectionPanel extends LitElement {
         types: this._kind === "sum" ? ["change"] : ["mean", "min", "max"],
         units: unitClass && unit ? { [unitClass]: unit } : undefined,
       });
-      if (this._otherId !== statisticId) {
+      if (
+        this._otherId !== statisticId ||
+        selection.start !== this.selection.start ||
+        selection.end !== this.selection.end
+      ) {
         return;
       }
       this._otherRows = new Map(

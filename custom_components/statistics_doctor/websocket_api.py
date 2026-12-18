@@ -37,9 +37,12 @@ class ApplyTask(RecorderTask):
 
     job: Callable[[Recorder], Any]
     on_done: Callable[[Any, Exception | None], None]
+    cancelled: bool = False
 
     def run(self, instance: Recorder) -> None:
         """Handle the task."""
+        if self.cancelled:
+            return
         try:
             result = self.job(instance)
         except Exception as err:  # noqa: BLE001
@@ -157,11 +160,13 @@ async def _run(
     def on_done(result: Any, err: Exception | None) -> None:
         hass.loop.call_soon_threadsafe(_set_result, done, (result, err))
 
-    get_instance(hass).queue_task(ApplyTask(job, on_done))
+    task = ApplyTask(job, on_done)
+    get_instance(hass).queue_task(task)
     try:
         async with asyncio.timeout(APPLY_TIMEOUT):
             result, err = await done
     except TimeoutError:
+        task.cancelled = True
         connection.send_error(
             msg["id"], websocket_api.ERR_TIMEOUT, "Writing the statistics timed out"
         )

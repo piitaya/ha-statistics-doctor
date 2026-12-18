@@ -1,6 +1,7 @@
 {
   "list": {
     "device": "Appareil",
+    "parent_device": "Appareil parent",
     "area": "Pièce",
     "unit": "Unité",
     "domain": "Domaine",
@@ -106,6 +107,7 @@
     "suggestions": "Suggestions",
     "only_missing": "Seulement les heures manquantes",
     "nothing_to_correct": "Aucune heure à corriger dans cette sélection.",
+    "circular_unsupported": "Une direction, comme celle du vent, ne peut pas encore être corrigée.",
     "suggestions_loading": "Recherche de statistiques proches…",
     "suggestions_none_covering": "Aucune autre statistique de ce type n'a de données sur ces heures.",
     "suggestions_none_similar": "Aucune statistique ne suit celle-ci d'assez près pour être suggérée.",
