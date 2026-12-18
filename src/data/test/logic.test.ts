@@ -373,6 +373,65 @@ test("another sensor is shifted to meet both edges of the gap", () => {
   assert.equal(fill.skipped, 1);
 });
 
+test("another sensor is copied as it is, or shifted within a percentage", () => {
+  const rows: HourRow[] = [
+    { start: hour(0), mean: 95 },
+    { start: hour(4), mean: 95 },
+  ];
+  const params = {
+    rows,
+    selection: { start: hour(1), end: hour(4) },
+    onlyMissing: true,
+    method: "other" as const,
+    reference: new Map<number, HourRow>(
+      [80, 82, 90, 84, 80].map((mean, index) => [
+        hour(index),
+        { start: hour(index), mean, min: mean - 2, max: mean + 2 },
+      ])
+    ),
+  };
+  const means = (correction: { rows: { mean?: number }[] }) =>
+    correction.rows.map((row) => row.mean);
+
+  assert.deepEqual(means(computeMeanCorrection(params)), [97, 105, 99]);
+  assert.deepEqual(
+    means(computeMeanCorrection({ ...params, adjust: false })),
+    [82, 90, 84]
+  );
+
+  const limited = computeMeanCorrection({
+    ...params,
+    limits: { min: 0, max: 100 },
+  });
+  assert.deepEqual(means(limited), [97, 100, 99]);
+  assert.deepEqual(
+    limited.rows.map((row) => row.max),
+    [99, 100, 100]
+  );
+});
+
+test("the shift to another sensor does not hang on the hour at the edge", () => {
+  const own = [50, 50, 50, 50, 50, 58, 0, 0, 50, 50, 50];
+  const rows: HourRow[] = own.map((mean, index) => ({
+    start: hour(index),
+    mean,
+  }));
+  const reference = new Map<number, HourRow>(
+    own.map((_mean, index) => [hour(index), { start: hour(index), mean: 40 }])
+  );
+  const means = (start: number) =>
+    computeMeanCorrection({
+      rows,
+      selection: { start: hour(start), end: hour(8) },
+      onlyMissing: false,
+      method: "other",
+      reference,
+    }).rows.map((row) => Math.round(row.mean!));
+
+  assert.deepEqual(means(6), [51, 50]);
+  assert.deepEqual(means(5), [50, 50, 50]);
+});
+
 test("replacing stored hours of a mean leans on the hours around them", () => {
   const rows: HourRow[] = [20, 21, 40, 41, 21, 20].map((mean, index) => ({
     start: hour(index),

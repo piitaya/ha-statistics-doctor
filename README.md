@@ -57,14 +57,16 @@ The totals of the following hours are shifted, so they keep their own change.
 
 For a measurement (temperature, humidity, power):
 
-| Method           | What it does                                                      |
-| :--------------- | :---------------------------------------------------------------- |
-| Interpolate      | A straight line between the value before and the value after.     |
-| Last known value | Repeats the value before the range.                               |
-| Fixed value      | The value you type.                                               |
-| Other entity     | Copies another sensor, shifted to meet your values on both sides. |
+| Method           | What it does                                                  |
+| :--------------- | :------------------------------------------------------------ |
+| Interpolate      | A straight line between the value before and the value after. |
+| Last known value | Repeats the value before the range.                           |
+| Fixed value      | The value you type.                                           |
+| Other entity     | Copies the values of another sensor.                          |
 
 With **Other entity**, the sensors that follow yours most closely are suggested first. You get a warning if the one you pick does not move like yours.
+
+Tick **Adjust to the values around** when the two sensors don't read the same level: the copy is shifted by their mean difference over the day before and the day after the range. A percentage, like a humidity, stays between 0 and 100.
 
 **Only the missing hours** leaves the hours that already have data as they are.
 

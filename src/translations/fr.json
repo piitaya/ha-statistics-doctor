@@ -106,6 +106,7 @@
     "no_reference": "Aucune donnée dans les 7 jours précédents, le total est réparti à parts égales.",
     "suggestions": "Suggestions",
     "only_missing": "Seulement les heures manquantes",
+    "adjust": "Ajuster aux valeurs voisines",
     "nothing_to_correct": "Aucune heure à corriger dans cette sélection.",
     "circular_unsupported": "Une direction, comme celle du vent, ne peut pas encore être corrigée.",
     "suggestions_loading": "Recherche de statistiques proches…",

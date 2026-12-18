@@ -7,6 +7,8 @@ export type MeanMethod = "interpolate" | "previous" | "fixed" | "other";
 
 // How far before a correction the same hour of an earlier day is looked for
 export const LOOK_BACK = 7 * DAY;
+// Hours on each side of a correction that give the gap to another sensor
+export const OFFSET_REACH = DAY;
 
 export interface Scope {
   // Stored hours of the selection
@@ -207,6 +209,10 @@ export const computeMeanCorrection = (params: {
   method: MeanMethod;
   fixed?: { mean: number; min?: number; max?: number };
   reference?: Map<number, HourRow>;
+  // Shifts the reference by its mean gap to the stored hours around, on by default
+  adjust?: boolean;
+  // Range the values copied from the reference stay in, a percentage for example
+  limits?: { min: number; max: number };
 }): MeanCorrection => {
   const { rows, selection, method, fixed } = params;
   const scope = selectionScope(rows, selection);
@@ -232,9 +238,33 @@ export const computeMeanCorrection = (params: {
         },
       ];
 
-  const offsetAt = (row?: HourRow) => {
-    const other = row && params.reference?.get(row.start)?.mean;
-    return other == null ? undefined : row!.mean! - other;
+  const low = known.reduce(
+    (value, row) => Math.min(value, row.min ?? row.mean!),
+    params.limits?.min ?? -Infinity
+  );
+  const high = known.reduce(
+    (value, row) => Math.max(value, row.max ?? row.mean!),
+    params.limits?.max ?? Infinity
+  );
+  const limit = (value: number) =>
+    params.limits ? Math.min(high, Math.max(low, value)) : value;
+
+  const offsetFrom = (edge: HourRow | undefined, step: number) => {
+    if (params.adjust === false) {
+      return 0;
+    }
+    let total = 0;
+    let count = 0;
+    for (let reach = 0; edge && reach < OFFSET_REACH; reach += HOUR) {
+      const start = edge.start + step * reach;
+      const own = byStart.get(start)?.mean;
+      const other = params.reference?.get(start)?.mean;
+      if (own != null && other != null) {
+        total += own - other;
+        count++;
+      }
+    }
+    return count ? total / count : undefined;
   };
 
   const written: WriteRow[] = [];
@@ -252,8 +282,8 @@ export const computeMeanCorrection = (params: {
       noNeighbors = true;
       continue;
     }
-    const offsetBefore = offsetAt(before) ?? offsetAt(after) ?? 0;
-    const offsetAfter = offsetAt(after) ?? offsetBefore;
+    const offsetBefore = offsetFrom(before, -1) ?? offsetFrom(after, 1) ?? 0;
+    const offsetAfter = offsetFrom(after, 1) ?? offsetBefore;
     for (const start of hours) {
       if (method === "fixed") {
         if (fixed) {
@@ -281,9 +311,9 @@ export const computeMeanCorrection = (params: {
           offsetBefore + (offsetAfter - offsetBefore) * progress(start);
         written.push({
           start,
-          mean: other.mean + offset,
-          min: (other.min ?? other.mean) + offset,
-          max: (other.max ?? other.mean) + offset,
+          mean: limit(other.mean + offset),
+          min: limit((other.min ?? other.mean) + offset),
+          max: limit((other.max ?? other.mean) + offset),
         });
       }
     }

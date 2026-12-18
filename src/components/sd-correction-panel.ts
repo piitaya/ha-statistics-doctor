@@ -29,6 +29,7 @@ import {
   computeMeanCorrection,
   computeSumCorrection,
   LOOK_BACK,
+  OFFSET_REACH,
   selectionScope,
   sumTotal,
 } from "../data/correct";
@@ -97,6 +98,8 @@ export class SdCorrectionPanel extends LitElement {
   @state() private _method: Method = "interpolate";
 
   @state() private _onlyMissing = false;
+
+  @state() private _adjust = false;
 
   @state() private _total?: string;
 
@@ -243,6 +246,7 @@ export class SdCorrectionPanel extends LitElement {
       changedProps.has("_tab") ||
       changedProps.has("_method") ||
       changedProps.has("_onlyMissing") ||
+      changedProps.has("_adjust") ||
       changedProps.has("_total") ||
       changedProps.has("_mean") ||
       changedProps.has("_min") ||
@@ -381,6 +385,8 @@ export class SdCorrectionPanel extends LitElement {
               max: single ? parse(this._max) : undefined,
             },
       reference: this._otherRows,
+      adjust: this._adjust,
+      limits: this._unit === "%" ? { min: 0, max: 100 } : undefined,
     });
   }
 
@@ -541,6 +547,18 @@ export class SdCorrectionPanel extends LitElement {
                 @value-changed=${this._otherChanged}
               ></sd-statistic-picker>
               ${this._renderNoSuggestion()}
+              ${
+                this._kind === "mean"
+                  ? html`
+                      <ha-checkbox
+                        .checked=${this._adjust}
+                        @change=${this._adjustChanged}
+                      >
+                        ${localize(this.hass, "panel.adjust")}
+                      </ha-checkbox>
+                    `
+                  : nothing
+              }
             `
           : nothing
       }
@@ -695,6 +713,10 @@ export class SdCorrectionPanel extends LitElement {
       this._gapMethod = this._method as SumMethod;
     }
     this._loadForMethod();
+  }
+
+  private _adjustChanged(ev: Event) {
+    this._adjust = (ev.currentTarget as HTMLInputElement).checked;
   }
 
   private _onlyMissingChanged(ev: Event) {
@@ -862,13 +884,14 @@ export class SdCorrectionPanel extends LitElement {
     const statisticId = this._otherId!;
     const selection = this.selection;
     const { start, end } = this._span;
+    const reach = this._kind === "mean" ? OFFSET_REACH : 0;
     const unit = this._unit;
     const unitClass = this.metadata.unit_class;
     try {
       const result = await this.hass.callWS<Statistics>({
         type: "recorder/statistics_during_period",
-        start_time: new Date(start).toISOString(),
-        end_time: new Date(end).toISOString(),
+        start_time: new Date(start - reach).toISOString(),
+        end_time: new Date(end + reach).toISOString(),
         statistic_ids: [statisticId],
         period: "hour",
         types: this._kind === "sum" ? ["change"] : ["mean", "min", "max"],

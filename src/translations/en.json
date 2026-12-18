@@ -106,6 +106,7 @@
     "no_reference": "No data in the 7 days before, the total is spread evenly.",
     "suggestions": "Suggestions",
     "only_missing": "Only the missing hours",
+    "adjust": "Adjust to the values around",
     "nothing_to_correct": "No hour to correct in this selection.",
     "circular_unsupported": "A direction, such as a wind direction, cannot be corrected yet.",
     "suggestions_loading": "Looking for similar statistics…",
