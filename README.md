@@ -6,7 +6,9 @@ Find and fix the problems in your Home Assistant long-term statistics: gaps, spi
 
 > [!WARNING]
 > Statistics Doctor edits the statistics in your Home Assistant database, and it is still in development.
-> Make a backup before you use it.
+> Make a backup before you edit statistics, to avoid any data loss.
+
+![Statistics Doctor panel](docs/images/panel.png)
 
 ## Why
 
