@@ -2,6 +2,7 @@ import { IntlMessageFormat } from "intl-messageformat";
 import type { HomeAssistant } from "../homeassistant-frontend/src/types";
 import en from "./translations/en.json";
 import fr from "./translations/fr.json";
+import nl from "./translations/nl.json";
 
 type Messages = Record<string, string>;
 
@@ -23,6 +24,7 @@ const flatten = (
 const MESSAGES: Record<string, Messages> = {
   en: flatten(en),
   fr: flatten(fr),
+  nl: flatten(nl),
 };
 
 const formats = new Map<string, IntlMessageFormat>();

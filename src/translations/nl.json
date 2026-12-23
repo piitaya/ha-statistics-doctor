@@ -1,0 +1,139 @@
+{
+  "list": {
+    "device": "Apparaat",
+    "parent_device": "Bovenliggend apparaat",
+    "area": "Ruimte",
+    "unit": "Eenheid",
+    "domain": "Domein",
+    "device_class": "Apparaatklasse",
+    "no_device_class": "Geen",
+    "integration": "Integratie"
+  },
+  "detail": {
+    "not_found": "Deze statistiek bestaat niet.",
+    "load_error": "De statistieken konden niet worden geladen: {message}",
+    "view": {
+      "hourly": "Verandering",
+      "cumulative": "Cumulatief"
+    },
+    "series": {
+      "change": "Verandering",
+      "sum": "Totaal",
+      "mean": "Gemiddelde",
+      "range": "Min – max",
+      "preview": "Na correctie"
+    },
+    "anomalies": {
+      "none": "Geen afwijkingen in deze periode",
+      "type": {
+        "gap": "Gat",
+        "negative": "Negatieve verandering",
+        "spike": "Piek"
+      },
+      "title": "Afwijkingen",
+      "sort": "Sorteren",
+      "sort_by": {
+        "date": "Datum",
+        "size": "Belang"
+      },
+      "total": "{count, plural, one {# afwijking in de hele geschiedenis} other {# afwijkingen in de hele geschiedenis}}",
+      "total_none": "Geen afwijkingen in de hele geschiedenis"
+    },
+    "missing": "Geen gegevens",
+    "all": "Alles",
+    "grouping": {
+      "auto": "Automatisch",
+      "hour": "Per uur",
+      "day": "Per dag",
+      "auto_hour": "Automatisch (per uur)",
+      "auto_day": "Automatisch (per dag)"
+    },
+    "unrecorded": "Voor deze entiteit zijn nog geen statistieken vastgelegd.",
+    "empty_period": "Geen gegevens in deze periode"
+  },
+  "panel": {
+    "zoom": "Inzoomen op selectie",
+    "label": "Correctie",
+    "hours": "{count, plural, one {# uur} other {# uur}}",
+    "start": "Begin",
+    "end": "Einde",
+    "earlier": "Een uur eerder",
+    "later": "Een uur later",
+    "tabs": {
+      "correct": "Corrigeren",
+      "delete": "Verwijderen"
+    },
+    "before": "Was: {value}",
+    "change": "Verandering",
+    "total_change": "Totale verandering",
+    "mean": "Gemiddelde",
+    "min": "Min",
+    "max": "Max",
+    "value_per_hour": "Waarde per uur",
+    "method": "Methode",
+    "methods": {
+      "spread": "Gelijkmatig verdelen",
+      "previous_day": "Zoals de dag ervoor",
+      "fixed": "Vaste waarde",
+      "other": "Andere entiteit",
+      "interpolate": "Interpoleren",
+      "previous": "Laatst bekende waarde",
+      "keep": "Verdeling behouden"
+    },
+    "statistic": "Statistiek",
+    "hour": "Uur",
+    "skipped": "{count, plural, one {# uur blijft leeg omdat de andere entiteit daarvoor geen gegevens heeft.} other {# uren blijven leeg omdat de andere entiteit daarvoor geen gegevens heeft.}}",
+    "nothing_to_delete": "Geen gegevens in deze selectie.",
+    "no_neighbors": "Er zijn niet aan beide kanten van deze selectie gegevens.",
+    "delete_summary": "{count, plural, one {# uur aan gegevens wordt verwijderd.} other {# uren aan gegevens worden verwijderd.}}",
+    "delete_sum_note": "Het totaal behoudt na de verwijderde uren zijn waarde.",
+    "delete_confirm_title": "Deze statistieken verwijderen?",
+    "delete_confirm_text": "{count, plural, one {# uur van {name} wordt verwijderd} other {# uren van {name} worden verwijderd}}, van {start} tot {end}. Dit kan niet ongedaan worden gemaakt.",
+    "applied": {
+      "write": "Statistieken gecorrigeerd",
+      "delete": "Statistieken verwijderd"
+    },
+    "errors": {
+      "would_reset_sum": "Dit zijn de nieuwste waarden van deze statistiek. Als je ze verwijdert, wordt het totaal op nul gezet.",
+      "unknown_statistic_id": "Deze statistiek bestaat niet meer.",
+      "timeout": "De recorder reageerde niet op tijd. De wijziging wordt mogelijk toch nog toegepast.",
+      "unknown": "De wijziging kon niet worden toegepast: {message}",
+      "outside_statistics": "Een van deze uren valt buiten de gegevens van deze statistiek. Laad de pagina opnieuw en probeer het nog eens.",
+      "nothing_to_import": "Deze statistiek heeft in deze periode geen gegevens om te importeren.",
+      "incompatible_statistics": "Deze twee statistieken zijn niet van dezelfde soort.",
+      "incompatible_units": "De eenheid van deze statistiek kan niet worden omgerekend."
+    },
+    "no_reference": "Geen gegevens in de 7 dagen ervoor, het totaal wordt gelijkmatig verdeeld.",
+    "suggestions": "Suggesties",
+    "only_missing": "Alleen de ontbrekende uren",
+    "adjust": "Aanpassen aan de omliggende waarden",
+    "nothing_to_correct": "Geen uur om te corrigeren in deze selectie.",
+    "circular_unsupported": "Een richting, zoals een windrichting, kan nog niet worden gecorrigeerd.",
+    "suggestions_loading": "Zoeken naar vergelijkbare statistieken…",
+    "suggestions_none_covering": "Geen andere statistiek van deze soort heeft gegevens voor deze uren.",
+    "suggestions_none_similar": "Geen enkele statistiek volgt deze nauw genoeg om voorgesteld te worden.",
+    "other_statistics": "Andere statistieken",
+    "similarity": "Overeenkomst: {score}",
+    "other_differs": "Deze statistiek beweegt niet zoals degene die je corrigeert. De gekopieerde waarden kunnen onjuist zijn."
+  },
+  "summary": {
+    "title": "Samenvatting",
+    "first": "Eerste gegevens",
+    "last": "Laatste gegevens",
+    "count": "Vastgelegde uren",
+    "period": "Getoonde periode",
+    "hours": "Uren met gegevens",
+    "hours_total": "Totaal aantal uren",
+    "total": "Totaal"
+  },
+  "import": {
+    "title": "Geschiedenis importeren",
+    "hours": "Te importeren uren",
+    "nothing": "Deze statistiek heeft geen gegevens van vóór deze datum.",
+    "apply": "Importeren",
+    "confirm_title": "Deze geschiedenis importeren?",
+    "confirm_text": "{count, plural, one {# uur van {name} wordt toegevoegd} other {# uren van {name} worden toegevoegd}} vóór de eerste gegevens.",
+    "applied": "{count, plural, one {# uur geïmporteerd} other {# uren geïmporteerd}}",
+    "confirm_text_sum": "{count, plural, one {# uur van {name} wordt toegevoegd} other {# uren van {name} worden toegevoegd}} vóór de eerste gegevens. Het lopende totaal van de bestaande uren stijgt met het geïmporteerde totaal, hun verandering blijft gelijk."
+  }
+}
